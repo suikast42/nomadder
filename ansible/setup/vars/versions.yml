@@ -4,8 +4,8 @@ uninstall_vault: "{{uninstall_all or false }}"
 update_vault: "{{update_all or false }}"
 
 
-consul_version: "2.1.0"
-consul_checksum: "sha256:a9c9cdf1ed93bd29a9671b02e5433131f3f777bab16c076fcef712a2820bfe33"
+consul_version: "2.1.1"
+consul_checksum: "sha256:af7da1643d57c7283c6c87a38de587a29ee81d2e6d96596e5afd3234e5d5be60"
 # is blocked untril https://github.com/hashicorp/consul/issues/23923 is resolved
 # First try update an then clean installation
 #consul_version: "2.0.4"
