@@ -39,7 +39,6 @@ nomad_plugin_consul_cni_checksum: "sha256:6de56571e420992958808c3a100392773d7daa
 uninstall_nomad_plugin_consul_cni: "{{uninstall_all or false }}"
 update_nomad_plugin_consul_cni: "{{update_all or false }}"
 
-
 nomad_cli_levant_version: "0.3.2"
 nomad_cli_levant_checkusum: "sha256:1e06180f8d8327e721e2ad4c9637d1f391034a22709473b8ed8ee19f1cad1570"
 uninstall_cli_levant: "{{uninstall_all or false }}"
