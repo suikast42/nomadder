@@ -55,9 +55,22 @@
   become: true
   when: not agnetinstalled.stat.exists
   block:
-    - name: Add datadog vector apt repo
+
+    - name: Remove existing Vector setup script
+      ansible.builtin.file:
+        path: /tmp/vector-setup.sh
+        state: absent
+
+    # Vector gpg keys sometimes updates and removes older versions
+    # Thus update the gpg key as well every time
+    - name: Set up Vector repository
+      become: false
       shell: |
-        CSM_MIGRATE=true bash -c "$(curl -L https://setup.vector.dev)"
+        set -e
+        mkdir -p /usr/share/keyrings
+        curl -fsSL https://install.datadoghq.com/vector/setup.sh -o /tmp/vector-setup.sh
+        chmod +x /tmp/vector-setup.sh
+        /tmp/vector-setup.sh
 
     - name: "Update installed packages"
       apt:
