@@ -4,8 +4,8 @@ uninstall_vault: "{{uninstall_all or false }}"
 update_vault: "{{update_all or false }}"
 
 
-consul_version: "2.0.3"
-consul_checksum: "sha256:3020eea3fdfd939eb021ecaca105a1513af52b22e76f2ee97ea85acc6ff2f832"
+consul_version: "2.1.1"
+consul_checksum: "sha256:af7da1643d57c7283c6c87a38de587a29ee81d2e6d96596e5afd3234e5d5be60"
 # is blocked untril https://github.com/hashicorp/consul/issues/23923 is resolved
 # First try update an then clean installation
 #consul_version: "2.0.4"
@@ -13,48 +13,47 @@ consul_checksum: "sha256:3020eea3fdfd939eb021ecaca105a1513af52b22e76f2ee97ea85ac
 uninstall_consul: "{{uninstall_all or false }}"
 update_consul: "{{update_all or false }}"
 
-consul_template_version: "0.43.0"
-consul_template_checksum: "sha256:aa49f009a708f3e3beea990aa29cfaecfe6925c0b17ca9201747e1469922264e"
+consul_template_version: "0.43.1"
+consul_template_checksum: "sha256:4f3afadcc6612abf55ae7c9c3328955bfeb43becffe15d2972acf0e0a194c339"
 update_consul_template: "{{update_all or false }}"
 uninstall_consul_template: "{{uninstall_all or false }}"
 
 # blocked until https://github.com/hashicorp/nomad/issues/28589 is resolved
-#nomad_version: "2.0.7"
-#nomad_checksum: "sha256:4c9b8a0850d6fd9caadbbab09b3e6fdf8b77aa777729543c70c61b85acca68c1"
+#nomad_version: "2.1.1"
+#nomad_checksum: "sha256:073084f7690fdaea756ff1eff8b669b25c3a6c17778f19ae0c47606973ed3f39"
 nomad_version: "2.0.4"
 nomad_checksum: "sha256:f6b0d555f65de7d81ef3274d7d7dfcad6ff24d6e6214a806deb5c50b909e47b7"
 
 uninstall_nomad: "{{uninstall_all or false }}"
 update_nomad: "{{update_all or false }}"
 
-version_envoy: 1.40.0
+version_envoy: 1.40.2
 
-nomad_plugin_cni_version: "1.9.1"
-nomad_plugin_cni_checksum: "sha256:b98f74a0f8522f0a83867178729c1aa70f2158f90c45a2ca8fa791db1c76b303"
+nomad_plugin_cni_version: "1.10.0"
+nomad_plugin_cni_checksum: "sha256:ce8603d6a1bd448efba5bd6dc44f38dce349f821aa57e1bb354b52628ebf1853"
 uninstall_nomad_plugin_cni: "{{uninstall_all or false }}"
 update_nomad_plugin_cni: "{{update_all or false }}"
 
-nomad_plugin_consul_cni_version: "2.0.4"
-nomad_plugin_consul_cni_checksum: "sha256:4752049f9f03cb68bf027dab67dda620fa9612ee05ccbf2669dac7c24ecb7ed4"
+nomad_plugin_consul_cni_version: "2.1.0"
+nomad_plugin_consul_cni_checksum: "sha256:6de56571e420992958808c3a100392773d7daa3003efcd86dc35faed5261213e"
 uninstall_nomad_plugin_consul_cni: "{{uninstall_all or false }}"
 update_nomad_plugin_consul_cni: "{{update_all or false }}"
-
 
 nomad_cli_levant_version: "0.3.2"
 nomad_cli_levant_checkusum: "sha256:1e06180f8d8327e721e2ad4c9637d1f391034a22709473b8ed8ee19f1cad1570"
 uninstall_cli_levant: "{{uninstall_all or false }}"
 update_cli_levant: "{{update_all or false }}"
 
-version_wander: "1.1.0"
-nomad_cli_wander_checkusum: "sha256:1d82191134ac213a36d1cee0aa9a91fb86de4344cce3649a2f45c5e25f58a1d1"
+version_wander: "1.1.2"
+nomad_cli_wander_checkusum: "sha256:e96e450d30272f4f6f47997046c6e418281976f4e96459fbb0cd5c6082390413"
 uninstall_cli_wander: "{{uninstall_all or false }}"
 update_cli_wander: "{{update_all or false }}"
 
 
-version_cfssl: 1.7.1
+version_cfssl: 1.7.2
 update_cfssl: "{{update_all or false }}"
 
-version_docker: "29.9.0"
+version_docker: "29.9.2"
 uninstall_docker: false
 
 # docker-compose is not used anymore use docker compose plugin instead
@@ -63,7 +62,7 @@ uninstall_docker: false
 
 update_certificates: false
 
-version_nexus: "3.96.4"
+version_nexus: "3.98.1"
 version_nexus_initlzr: "1.0.8"
 update_nexus: false
 
@@ -72,7 +71,7 @@ version_busy_box_init_container: "1.38.0"
 version_multi_stage_apline_container: "3.17.2"
 version_grafana_agent_container: "0.44.3"
 
-version_grafana_alloy: "1.20.1"
+version_grafana_alloy: "1.22.0"
 
 uninstall_grafana_alloy : "{{uninstall_all or false }}"
 # Update is handled by grafana role specify only the new version

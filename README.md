@@ -32,6 +32,18 @@ $ consul -autocomplete-install
 1. You need at least 2 Ubuntu Vms ( 24.04 ) zu can use vagrant up from vagrant folder for this
 2. Adopt your machines under the path ENVIRONMENT un .evrc file
 
+## Preapare after checkout 
+
+### ssh 
+Create a folder named ssh in ansible/envirionment/local/ and do for master and worker 
+-  ssh-keygen -t ed25519 -f ../ansible/envirionment/local/<master01|worker01>_rsa -C "admin@amova.eu"```
+leave the paraphrase password empty
+
+- chmod for the generated ssh keys
+  - chmod 600 ~/.ssh/id_rsa
+  -  chmod 644 ~/.ssh/id_rsa.pub 
+- Import the ssh key public keys to your master01 and worker01
+-  After checkut the project you have to create in `/ansible/setup/vars` with `ansible-vault create local_secret.yml` and the content `ansible_become_pass: <PASSWORD>`.
 ## Install
 
 1. ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( install all os deps )
