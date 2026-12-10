@@ -115,7 +115,7 @@
 # DOCKER_HOST ist set to the buildhost and all docker commands on localhost will executed on this hosts
 # Activate localhost after migrate to local docker build
 - hosts: all,!localhost
-  gather_facts: yes
+  gather_facts: false
   vars_files:
     - vars/versions.yml
     - vars/common_vars.yml
