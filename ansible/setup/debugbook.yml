@@ -1,3 +1,4 @@
+# Check if the env is ready for setup
 # https://docs.ansible.com/ansible/latest/user_guide/playbooks_debugger.html
 ---
 # Ping everything first
