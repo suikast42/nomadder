@@ -121,7 +121,7 @@
     - vars/common_vars.yml
     - vars/job_secrets.yml
     - vars/vault.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   debugger: never
   tasks:
     - name: Tests
