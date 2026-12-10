@@ -11,7 +11,7 @@
     - vars/job_secrets.yml
     - vars/vault.yml
     - vars/common_vars.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   tasks:
 
     - name: "Is devnode"

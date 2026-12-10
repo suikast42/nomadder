@@ -1,4 +1,4 @@
 SET VAGRANT_PREFERRED_POWERSHELL=powershell.exe
-set ESXI_HOST=<your esxi host>
-set ESXI_USER=<your user>
-set ESXI_PASS=<your passwd>
+set ESXI_HOST=192.168.30.240
+set ESXI_USER=root
+set ESXI_PASS=WM$manager01

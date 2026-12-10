@@ -28,14 +28,26 @@ $vm_cpus_master_01 = 4
 $vm_hostname_master_01 = "master-01"
 $vm_master_01_ip = "192.168.30.121"
 
+$vm_mem_master_02 = 8096 # 8 GB RAM for master
+$vm_cpus_master_02 = 4
+$vm_hostname_master_02 = "master-02"
+$vm_master_02_ip = "192.168.30.122"
+
 
 $vm_mem_worker_01 = 8096 # 8 GB RAM ( increase this after setup )
 $vm_cpus_worker_01 = 4 # ( increase this after setup )
 $vm_hostname_worker_01 = "worker-01"
 $vm_worker_01_ip = "192.168.30.124"
 
+$vm_mem_worker_02 = 8096 # 8 GB RAM ( increase this after setup )
+$vm_cpus_worker_02 = 4 # ( increase this after setup )
+$vm_hostname_worker_02 = "worker-02"
+$vm_worker_02_ip = "192.168.30.125"
 
-
+$vm_mem_worker_03 = 8096 # 8 GB RAM ( increase this after setup )
+$vm_cpus_worker_03 = 4 # ( increase this after setup )
+$vm_hostname_worker_03 = "worker-03"
+$vm_worker_03_ip = "192.168.30.126"
 
 Vagrant.configure("2") do |config|
   # common settings for server and agent
@@ -83,16 +95,66 @@ Vagrant.configure("2") do |config|
   # end
 
   #master
-  config.vm.define "master_01" do |mastercfg|
-      mastercfg.vm.hostname = $vm_hostname_master_01
-      mastercfg.vm.network :private_network, ip: $vm_master_01_ip, :netmask => "255.255.255.0"
+ # config.vm.define "master_01" do |mastercfg|
+ #     mastercfg.vm.hostname = $vm_hostname_master_01
+ #     mastercfg.vm.network :private_network, ip: $vm_master_01_ip, :netmask => "255.255.255.0"
+ #     mastercfg.vm.box_version = $vm_base_box_version
+ #     mastercfg.vm.provider :vmware_esxi  do |esxi|
+ #        esxi.esxi_hostname = $esxi_host
+ #        esxi.esxi_username = $esxi_username
+ #        esxi.esxi_password = $esxi_password
+ #        esxi.guest_memsize = $vm_mem_master_01
+ #        esxi.guest_numvcpus = $vm_cpus_master_01
+ #        esxi.esxi_virtual_network = ['TDP-Intern','TDP-Intern']
+ #        esxi.esxi_disk_store = 'datastore0'
+ #        esxi.guest_autostart ="true"
+ #        esxi.debug ="true"
+ #     end
+ # end
+  config.vm.define "master_02" do |mastercfg|
+      mastercfg.vm.hostname = $vm_hostname_master_02
+      mastercfg.vm.network :private_network, ip: $vm_master_02_ip, :netmask => "255.255.255.0"
       mastercfg.vm.box_version = $vm_base_box_version
       mastercfg.vm.provider :vmware_esxi  do |esxi|
          esxi.esxi_hostname = $esxi_host
          esxi.esxi_username = $esxi_username
          esxi.esxi_password = $esxi_password
-         esxi.guest_memsize = $vm_mem_master_01
-         esxi.guest_numvcpus = $vm_cpus_master_01
+         esxi.guest_memsize = $vm_mem_master_02
+         esxi.guest_numvcpus = $vm_cpus_master_02
+         esxi.esxi_virtual_network = ['TDP-Intern','TDP-Intern']
+         esxi.esxi_disk_store = 'datastore0'
+         esxi.guest_autostart ="true"
+         esxi.debug ="true"
+      end
+  end
+  #worker
+ # config.vm.define "worker_01" do |mastercfg|
+ #     mastercfg.vm.hostname = $vm_hostname_worker_01
+ #     mastercfg.vm.network :private_network, ip: $vm_worker_01_ip, :netmask => "255.255.255.0"
+ #     mastercfg.vm.box_version = $vm_base_box_version
+ #     mastercfg.vm.provider :vmware_esxi  do |esxi|
+ #        esxi.esxi_hostname = $esxi_host
+ #        esxi.esxi_username = $esxi_username
+ #        esxi.esxi_password = $esxi_password
+ #        esxi.guest_memsize = $vm_mem_worker_01
+ #        esxi.guest_numvcpus = $vm_cpus_worker_01
+ #        esxi.esxi_virtual_network = ['TDP-Intern','TDP-Intern']
+ #        esxi.esxi_disk_store = 'datastore0'
+ #        esxi.guest_autostart ="true"
+ #        esxi.debug ="true"
+ #     end
+ # end
+
+  config.vm.define "worker_02" do |mastercfg|
+      mastercfg.vm.hostname = $vm_hostname_worker_02
+      mastercfg.vm.network :private_network, ip: $vm_worker_02_ip, :netmask => "255.255.255.0"
+      mastercfg.vm.box_version = $vm_base_box_version
+      mastercfg.vm.provider :vmware_esxi  do |esxi|
+         esxi.esxi_hostname = $esxi_host
+         esxi.esxi_username = $esxi_username
+         esxi.esxi_password = $esxi_password
+         esxi.guest_memsize = $vm_mem_worker_02
+         esxi.guest_numvcpus = $vm_cpus_worker_02
          esxi.esxi_virtual_network = ['TDP-Intern','TDP-Intern']
          esxi.esxi_disk_store = 'datastore0'
          esxi.guest_autostart ="true"
@@ -100,23 +162,22 @@ Vagrant.configure("2") do |config|
       end
   end
 
-  #worker
-  config.vm.define "worker_01" do |mastercfg|
-      mastercfg.vm.hostname = $vm_hostname_worker_01
-      mastercfg.vm.network :private_network, ip: $vm_worker_01_ip, :netmask => "255.255.255.0"
-      mastercfg.vm.box_version = $vm_base_box_version
-      mastercfg.vm.provider :vmware_esxi  do |esxi|
-         esxi.esxi_hostname = $esxi_host
-         esxi.esxi_username = $esxi_username
-         esxi.esxi_password = $esxi_password
-         esxi.guest_memsize = $vm_mem_worker_01
-         esxi.guest_numvcpus = $vm_cpus_worker_01
-         esxi.esxi_virtual_network = ['TDP-Intern','TDP-Intern']
-         esxi.esxi_disk_store = 'datastore0'
-         esxi.guest_autostart ="true"
-         esxi.debug ="true"
-      end
-  end
+    config.vm.define "worker_03" do |mastercfg|
+        mastercfg.vm.hostname = $vm_hostname_worker_03
+        mastercfg.vm.network :private_network, ip: $vm_worker_03_ip, :netmask => "255.255.255.0"
+        mastercfg.vm.box_version = $vm_base_box_version
+        mastercfg.vm.provider :vmware_esxi  do |esxi|
+           esxi.esxi_hostname = $esxi_host
+           esxi.esxi_username = $esxi_username
+           esxi.esxi_password = $esxi_password
+           esxi.guest_memsize = $vm_mem_worker_03
+           esxi.guest_numvcpus = $vm_cpus_worker_03
+           esxi.esxi_virtual_network = ['TDP-Intern','TDP-Intern']
+           esxi.esxi_disk_store = 'datastore0'
+           esxi.guest_autostart ="true"
+           esxi.debug ="true"
+        end
+    end
 
   # Somehow this part is not working with bento image provisioning
   # Let's do it self

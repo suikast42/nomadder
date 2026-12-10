@@ -1,6 +1,6 @@
 ansible_connection: local
 ansible_user: "{{ lookup('env', 'USER') }}"
-#ansible_become_pass: dev
+#ansible_become_password: dev
 
 host_default_if : "ens37"
 host_public_if : "ens33"
