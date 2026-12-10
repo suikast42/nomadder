@@ -3,7 +3,7 @@
   gather_facts: true
   vars_files:
     - vars/common_vars.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   tasks:
     - name: "Check update flags will fail {{fail_when_not_development_env|bool == true }}"
       changed_when: false
@@ -20,7 +20,7 @@
     - vars/versions.yml
     - vars/common_vars.yml
     - vars/vault.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   # include the handlers for ca changed
   handlers:
@@ -40,7 +40,7 @@
     - vars/versions.yml
     - vars/common_vars.yml
     - vars/vault.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: registry, tags: ['registry']}
@@ -63,7 +63,7 @@
     - vars/versions.yml
     - vars/common_vars.yml
     - vars/vault.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: consul, tags: ['consul']}
@@ -76,7 +76,7 @@
     - vars/versions.yml
     - vars/common_vars.yml
     - vars/vault.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: test, tags: ['never','test']}

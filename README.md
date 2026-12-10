@@ -35,8 +35,9 @@ $ consul -autocomplete-install
 ## Preapare after checkout 
 
 ### ssh 
-Create a folder named ssh in ansible/envirionment/local/ and do for master and worker 
--  ssh-keygen -t ed25519 -f ../ansible/envirionment/local/<master01|worker01>_rsa -C "admin@amova.eu"```
+Create a folder named ssh in ../environment/local/inventory/ssh and do for master and worker 
+
+-  ssh-keygen -t ed25519 -f ../environment/local/inventory/ssh/<master01|worker01>_rsa -C "admin@amova.eu"```
 leave the paraphrase password empty
 
 - chmod for the generated ssh keys. In ansible root folder. 
@@ -46,9 +47,12 @@ leave the paraphrase password empty
  
 
 - Import the ssh key public keys to your master01 and worker01
--  After checkut the project you have to create in `/ansible/setup/vars` with `ansible-vault create local_secret.yml` and the content `ansible_become_password: <PASSWORD>`.
+-  The ansible secret refers to {{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml with the values of `ansible_become_password: <PASSWORD>`.
+   ansible_ssh_user_local
+- edit the file ansible-vault edit /.config/basic/ansible-vault.yml and add ansible_ssh_user_local: "your user name"
 ## Install
 
+0. 
 1. ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( install all os deps )
 2. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass. This playbook wilkl fail because of     because of [issue](https://github.com/suikast42/nomadder/issues/165) 
 3. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass --extra-vars="uninstall_all=true, update_certificates=true"

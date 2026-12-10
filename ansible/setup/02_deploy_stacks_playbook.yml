@@ -3,7 +3,7 @@
   gather_facts: true
   vars_files:
     - vars/common_vars.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   tasks:
     # If dnsmasq is not installed then we neeed at least one nameserver entry of the cluster on the localhost
     - name : Check dnsmasq installation present
@@ -31,7 +31,7 @@
     - vars/versions.yml
     - vars/common_vars.yml
     - vars/vault.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: stack_core_volumes, tags: ['stack_core','stack_core_volumes']}
@@ -44,7 +44,7 @@
     - vars/common_vars.yml
     - vars/vault.yml
     - vars/job_secrets.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: stack_core, tags: ['stack_core','stack_core_build']}
@@ -57,7 +57,7 @@
     - vars/common_vars.yml
     - vars/vault.yml
     - vars/job_secrets.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: stack_observability_nodesetup, tags: ['stack_observability_nodes','grafana_agent','grafana_alloy','vector_agent']}
@@ -69,7 +69,7 @@
     - vars/common_vars.yml
     - vars/vault.yml
     - vars/job_secrets.yml
-    - vars/local_secret.yml
+    - "{{ lookup('ansible.builtin.env', 'HOME') }}/.config/basic/ansible-vault.yml"
   gather_facts: yes
   roles:
     - {role: stack_observability_cli_tools, tags: ['stack_observability_cli_tools','cli_tools']}
