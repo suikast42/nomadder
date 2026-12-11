@@ -1,7 +1,5 @@
 - name: Docker installation
   vars:
-    registry_user: "{{ cloud_registry_user | default('admin', true) }}"
-    registry_password: "{{ cloud_registry_password | default('cloudmaster', true) }}"
     hold_docker_packages:
       - docker-ce
       - docker-ce-cli

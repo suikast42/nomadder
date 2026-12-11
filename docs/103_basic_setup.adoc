@@ -29,8 +29,6 @@ ansible-vault create vars/vault.yml
 ----
 dockerhub_user: <1>
 dockerhub_password: <2>
-nexus_username: <3>
-nexus_password: <4>
 ca_cert_k8s_cn: <5>
 ca_cert_name_c: <6>
 ca_cert_name_l: <7>
@@ -50,8 +48,6 @@ ca_cert_name_st: <10>
 ----
 dockerhub_user: myuser
 dockerhub_password: mypasswd
-nexus_username: admin
-nexus_password: admin
 ca_cert_k8s_cn: Nomad the hard way intermediate CA
 ca_cert_name_c: DE
 ca_cert_name_l: Fizz
