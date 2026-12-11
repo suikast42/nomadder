@@ -12,7 +12,6 @@
 - debug:
     msg: "{{ update }}"
 
-
 - name: "Install base packages"
   become: true
   apt:
@@ -30,6 +29,7 @@
       - unzip
       - dos2unix
       - ruby-dev
+      - build-essential
       - fortune-mod
       - python3-pip
       - fzf
