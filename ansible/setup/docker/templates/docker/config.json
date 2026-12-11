@@ -1,0 +1,13 @@
+{
+  "auths": {
+    "{{registry_ip}}:{{registry_port}}": {
+      "auth": "{{ (registry_user ~ ':' ~ registry_password) | b64encode }}"
+    },
+    "{{registry_ip}}:{{registry_port_push}}": {
+      "auth": "{{ (registry_user ~ ':' ~ registry_password) | b64encode }}"
+    },
+    "{{registry_dns}}": {
+      "auth": "{{ (registry_user ~ ':' ~ registry_password) | b64encode }}"
+    }
+  }
+}

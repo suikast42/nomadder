@@ -1,5 +1,7 @@
 - name: Docker installation
   vars:
+    registry_user: "{{ cloud_registry_user | default('admin', true) }}"
+    registry_password: "{{ cloud_registry_password | default('cloudmaster', true) }}"
     hold_docker_packages:
       - docker-ce
       - docker-ce-cli
@@ -17,6 +19,21 @@
       - docker-ce-rootless-extras
       - docker-buildx-plugin
   block:
+    - name: Template docker daemon.json for user
+      become: false
+      template:
+        force: yes
+        src: templates/docker/config.json
+        dest: ~/.docker/config.json
+        mode: '0644'
+
+#    - name: Template docker daemon.json for root ?
+#      become: true
+#      template:
+#        force: yes
+#        src: templates/docker/config.json
+#        dest: /root/.docker/config.json
+#        mode: '0644'
     # First, unhold the packages otherwise docker installer will fail
     - name: Unhold Docker packages
       become: true
