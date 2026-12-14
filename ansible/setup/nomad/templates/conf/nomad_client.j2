@@ -134,6 +134,10 @@ telemetry {
 plugin "docker" {
   config {
     allow_privileged = false
+    auth {
+        config = "/root/.docker/config.json"
+    }
+
     disable_log_collection  = false
 #    volumes {
 #      enabled = true

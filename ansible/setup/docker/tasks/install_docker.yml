@@ -23,21 +23,23 @@
         path: ~/.docker
         state: directory
         mode: '0755'
-    - name: Template docker daemon.json for user
+    - name: Template docker config.json for user
       become: false
       template:
         force: yes
         src: templates/docker/config.json
+        # grepped automatically from docker daemon
         dest: ~/.docker/config.json
         mode: '0644'
 
-#    - name: Template docker daemon.json for root ?
-#      become: true
-#      template:
-#        force: yes
-#        src: templates/docker/config.json
-#        dest: /root/.docker/config.json
-#        mode: '0644'
+    - name: Template docker daemon.json for root ?
+      become: true
+      template:
+        force: yes
+        src: templates/docker/config.json
+        # grepped automatically from nomad daemon
+        dest: /root/.docker/config.json
+        mode: '0644'
     # First, unhold the packages otherwise docker installer will fail
     - name: Unhold Docker packages
       become: true
