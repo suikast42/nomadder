@@ -26,7 +26,7 @@
     - name: Create a /root/.docker if it does not exist
       become: false
       ansible.builtin.file:
-        path: ~/root/.docker/
+        path: /root/.docker/
         state: directory
         mode: '0755'
 
