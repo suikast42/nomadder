@@ -5,20 +5,19 @@ SET VAGRANT_PREFERRED_POWERSHELL=powershell.exe
 ## Prepare 
 ### From master node
 
-1. The ansible file ~/.config/basic/ansible-vault.yml ansible_become_password: "your local sudo password" is a precondition for that project
+1. The ansible file ~/.config/basic/ansible-vault.yml ansible_become_password: "your local sudo password" is a precondition for that project and `ansible_ssh_user_local` the ssh account with that ansible have access to this machine. 
 2.Create in /envrionment/local/ssh/<host> your ssh keys and import in all nodes
 
+   
 
-### WSL2 or from provisioning node
-1. You need at least 2 Ubuntu Vms ( 24.04 ) zu can use vagrant up from vagrant folder for this
-2. Adopt your machines under the path ENVIRONMENT un .evrc file
+# Prepare after checkout the project
 
-## Preapare after checkout 
+## ssh 
+Working dir is ansible/setup.
 
-### ssh 
 Create a folder named ssh in ../environment/local/inventory/ssh and do for master and worker 
 
--  ssh-keygen -t ed25519 -f ../environment/local/inventory/ssh/<master01|worker01>_rsa -C "admin@amova.eu"```
+-  ssh-keygen -t ed25519 -f ../environment/local/inventory/ssh/<master01|worker01>_rsa -C "admin@amova.eu"
 leave the paraphrase password empty
 
 - chmod for the generated ssh keys. In ansible root folder. 
@@ -32,11 +31,15 @@ leave the paraphrase password empty
 - edit the file ansible-vault edit /.config/basic/ansible-vault.yml and add ansible_ssh_user_local: "your user name"
 ## Install
 
-0. 
-1. ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( install all os deps )
-2. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass. This playbook wilkl fail because of     because of [issue](https://github.com/suikast42/nomadder/issues/165) 
-3. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass --extra-vars="uninstall_all=true, update_certificates=true"
-    because of [issue](https://github.com/suikast42/nomadder/issues/165)
+0.  ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( reboot boot both machines )
+1. ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( run again )
+
+After nexus is available under http://<ip master 01 >:5002/ access the page with your nexus admin account ( admin:cloudmaster for dev env) and accept the licence agreements and do not enable anonymous access. 
+
+2. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass. This playbook will maybe fail because of     because of [issue](https://github.com/suikast42/nomadder/issues/165) 
+ if that fail run agian with args --extra-vars="uninstall_all=true, update_certificates=true"
+3. ansible-playbook 02_deploy_stacks_playbook.yml  --ask-vault-pass 
+
 
 
 ## Troubleshoot 
