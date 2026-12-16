@@ -4,9 +4,12 @@ uninstall_vault: "{{uninstall_all or false }}"
 update_vault: "{{update_all or false }}"
 
 
+#consul_version: "2.1.0"
+#consul_checksum: "sha256:a9c9cdf1ed93bd29a9671b02e5433131f3f777bab16c076fcef712a2820bfe33"
+#
 consul_version: "2.1.1"
 consul_checksum: "sha256:af7da1643d57c7283c6c87a38de587a29ee81d2e6d96596e5afd3234e5d5be60"
-# is blocked untril https://github.com/hashicorp/consul/issues/23923 is resolved
+# is blocked until https://github.com/hashicorp/consul/issues/23923 is resolved
 # First try update an then clean installation
 #consul_version: "2.0.4"
 #consul_checksum: "sha256:7a28033850a24fd411722593931625d8b548a27646c3ab70c1379ea7fd2af423"
@@ -53,7 +56,7 @@ update_cli_wander: "{{update_all or false }}"
 version_cfssl: 1.7.2
 update_cfssl: "{{update_all or false }}"
 
-version_docker: "29.9.2"
+version_docker: "29.10.2"
 uninstall_docker: false
 
 # docker-compose is not used anymore use docker compose plugin instead
@@ -71,7 +74,7 @@ version_busy_box_init_container: "1.38.0"
 version_multi_stage_apline_container: "3.17.2"
 version_grafana_agent_container: "0.44.3"
 
-version_grafana_alloy: "1.22.0"
+version_grafana_alloy: "1.23.0"
 
 uninstall_grafana_alloy : "{{uninstall_all or false }}"
 # Update is handled by grafana role specify only the new version
