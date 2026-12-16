@@ -31,16 +31,19 @@ leave the paraphrase password empty
 - edit the file ansible-vault edit /.config/basic/ansible-vault.yml and add ansible_ssh_user_local: "your user name"
 ## Install
 
-0.  ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( reboot boot both machines )
-1. ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  ( run again )
+### Ansible playbook setup
+
+1ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  
 
 After nexus is available under http://<ip master 01 >:5002/ access the page with your nexus admin account ( admin:cloudmaster for dev env) and accept the licence agreements and do not enable anonymous access. 
 
-2. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass. This playbook will maybe fail because of     because of [issue](https://github.com/suikast42/nomadder/issues/165) 
- if that fail run agian with args --extra-vars="uninstall_all=true, update_certificates=true"
+2. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass. This playbook will maybe fail because of     because of [issue](https://github.com/suikast42/nomadder/issues/165) . Reboot both machines. 
+ andl run agian with args --extra-vars="uninstall_all=true, update_certificates=true"
 3. ansible-playbook 02_deploy_stacks_playbook.yml  --ask-vault-pass 
 
+### Manual setup 
 
+Clone project http://10.83.201.64/amovacloud/grafana_dasboards.git in the vm in home/projects dir
 
 ## Troubleshoot 
 
