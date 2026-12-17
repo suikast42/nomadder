@@ -505,6 +505,7 @@ job "security" {
       env {
         KEYCLOAK_ADMIN  = "admin"
         KC_HTTP_ENABLED= "true"
+        KC_PROXY_HEADERS= "forwarded"
         KC_HOSTNAME="https://{{security_dns}}"
         KC_HEALTH_ENABLED= "true"
         KC_METRICS_ENABLED= "true"
