@@ -103,7 +103,7 @@
         delay: 5
 
   - name: Nomad tweak
-    when: update_nomad|bool == true or uninstall_nomad|bool == true
+#    when: update_nomad|bool == true or uninstall_nomad|bool == true
     block:
       - name: Enable Memory Oversubscription
         become: false
