@@ -115,15 +115,17 @@ job "observability" {
   }
 
   update {
-    health_check = "checks"
-    # Alloc is marked as unhealthy after this time
-    healthy_deadline  = "3m"
-    auto_revert = true
-    # Mark the task as healthy after 1s positive check
-    min_healthy_time = "10s"
-    # Task is dead after failed checks in 1h
-    progress_deadline = "1h"
+      health_check = "checks"
+      # Alloc is marked as unhealthy after this time
+      healthy_deadline  = "10m"
+      # Mark the task as healthy after 15s positive check
+      min_healthy_time = "15s"
+      # Task is dead after failed checks in 1h
+      progress_deadline = "1h"
+      max_parallel     = 1
+      auto_revert      = true
   }
+
   group "grafana" {
     # For x restart attempts triggered check_restart  in timewindows of interval x
     # mark the task as failed. And trigger the rescheduler
@@ -525,7 +527,7 @@ limits:
          timeout  = "2s"
          check_restart {
            limit = 3
-           grace = "90s"
+           grace = "120s"
            ignore_warnings = false
          }
         }
