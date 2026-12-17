@@ -28,12 +28,13 @@ job "security" {
   update {
       health_check = "checks"
       # Alloc is marked as unhealthy after this time
-      healthy_deadline  = "3m"
-      auto_revert = true
-      # Mark the task as healthy after 1s positive check
-      min_healthy_time = "1s"
+      healthy_deadline  = "10m"
+      # Mark the task as healthy after 15s positive check
+      min_healthy_time = "15s"
       # Task is dead after failed checks in 1h
       progress_deadline = "1h"
+      max_parallel     = 1
+      auto_revert      = true
   }
 
   datacenters = ["{{data_center}}"]
@@ -75,7 +76,7 @@ job "security" {
         timeout  = "2s"
         check_restart {
           limit = 3
-          grace = "30s"
+          grace = "60s"
           ignore_warnings = false
         }
       }
@@ -402,9 +403,9 @@ job "security" {
             interval = "10s"
             timeout  = "2s"
             check_restart {
-            limit = 3
-            grace = "60s"
-            ignore_warnings = false
+                limit = 3
+                grace = "180s"
+                ignore_warnings = false
             }
         }
         check {
@@ -415,27 +416,7 @@ job "security" {
             interval = "10s"
             timeout  = "2s"
         }
-        check {
-            name  = "started"
-            type  = "http"
-            port ="health_check"
-            path="/health/started"
-            interval = "10s"
-            timeout  = "2s"
-        }
-        check {
-            name  = "ready"
-            type  = "http"
-            port ="health_check"
-            path="/health/ready"
-            interval = "10s"
-            timeout  = "2s"
-            check_restart {
-                limit = 3
-                grace = "60s"
-                ignore_warnings = false
-            }
-        }
+
     }
     service {
       name = "keycloak"
