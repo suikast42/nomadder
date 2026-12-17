@@ -35,7 +35,7 @@ leave the paraphrase password empty
 
 1ansible-playbook 00_basic_setup_playbook.yml  --ask-vault-pass  
 
-After nexus is available under http://<ip master 01 >:5002/ access the page with your nexus admin account ( admin:cloudmaster for dev env) and accept the licence agreements and do not enable anonymous access. 
+After nexus is available under http://<ip master 01 >:5002/ access the page with your nexus admin account ( admin:cloudmaster for dev env) and accept the licence agreements and enable anonymous access. 
 
 2. ansible-playbook 01_platform_playbook.yml  --ask-vault-pass. This playbook will maybe fail because of     because of [issue](https://github.com/suikast42/nomadder/issues/165) . Reboot both machines. 
  andl run agian with args --extra-vars="uninstall_all=true, update_certificates=true"

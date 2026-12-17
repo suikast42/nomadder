@@ -79,6 +79,8 @@ a|[source,shell]
 ----
 
 sudo iptables -t nat -L DOCKER -n -v
+sudo nft list ruleset
+sudo iptables -t nat -S | grep 'CNI-DN-' | grep ' -j DNAT '
 ----
 
 |Ip tables flush
