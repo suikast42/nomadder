@@ -110,6 +110,12 @@
         dest: /etc/vector/vector.toml
       register: config
 
+    - name: "Create vector tmp datar"
+      when:  is_devnode
+      ansible.builtin.file:
+        path:  /opt/vector/data
+        state: present
+
     - name: Template vector conf
       when: not is_devnode
       template:
