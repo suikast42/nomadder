@@ -9,7 +9,7 @@ Clarify VMWare workstation settings
 .Disable power safe for vmware
 [source,shell]
 ----
-powercfg /powerthrottling disable /path "C:\Program Files (x86)\VMware\VMware Workstation\x64\vmware-vmx.exe"
+powercfg /powerthrottling disable /path "C:\Program Files\VMware\VMware Workstation\x64\vmware-vmx.exe"
 ----
 
 
