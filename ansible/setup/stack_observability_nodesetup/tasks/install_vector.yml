@@ -98,16 +98,25 @@
         path:  /ect/vector/vector.yaml
         state: absent
 
+
 - name: Vector agent config
   become: true
   block:
     - name: Template vector conf
+      when:  is_devnode
+      template:
+        force: yes
+        src: config/vector_wms_linux_devnode.toml
+        dest: /etc/vector/vector.toml
+      register: config
+
+    - name: Template vector conf
+      when: not is_devnode
       template:
         force: yes
         src: config/vector.toml
         dest: /etc/vector/vector.toml
       register: config
-
 
     - name: Template vector.service.j2
       template:

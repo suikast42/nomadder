@@ -1,0 +1,68 @@
+#                                    __   __  __
+#                                    \ \ / / / /
+#                                     \ V / / /
+#                                      \_/  \/
+#
+#                                    V E C T O R
+#                                   Configuration
+#
+# ------------------------------------------------------------------------------
+# Website: https://vector.dev
+# Docs: https://vector.dev/docs
+# Chat: https://chat.vector.dev
+# ------------------------------------------------------------------------------
+
+timezone= "Etc/UTC"
+
+# Vector's API (disabled by default)
+# Enable and try it out with the `vector top` command
+[api]
+enabled = true
+# address = "127.0.0.1:8686"
+
+## Log sources begin
+
+[sources.source_ecs_file_wifdlfy_16_log]
+type = "file"
+include = ["/opt/wildfly/wildfly-16.0.0.Final/standalone/log/*.json*"]
+data_dir = "/opt/vector/data"
+encoding.charset = "UTF-8"
+
+[sources.source_ecs_file_wifdlfy_37_log]
+type = "file"
+include = ["/opt/wildfly/wildfly-37.0.1.Final/standalone/log/*.json*"]
+data_dir = "/opt/vector/data"
+encoding.charset = "UTF-8"
+
+[sources.source_ecs_file_wmsapps_log]
+type = "file"
+include = ["/home/vuru/AMOVA/**/logs/*.json*"]
+data_dir = "/opt/vector/data"
+encoding.charset = "UTF-8"
+
+
+## Log sources END
+
+
+## Log sources to standdardsaztion channels Begin
+[sinks.sink_nats_ecs]
+type = "nats"
+inputs = [ "source_ecs_file_wifdlfy_16_log","source_ecs_file_wifdlfy_37_log" ,"source_ecs_file_wmsapps_log"]
+#url = "nats://nats-observability.service.consul:4222"
+#See issue https://github.com/suikast42/nomadder/issues/90
+# Template syntax is useable here https://vector.dev/docs/reference/configuration/template-syntax/
+url = "nats://172.21.1.21:4222"
+subject = "ingress.logs.ecs"
+connection_name ="wms-logs"
+encoding.codec ="json"
+healthcheck.enabled= false
+#buffer.type = "disk"
+buffer.when_full="block"
+acknowledgements.enabled=true
+jetstream.enabled=true
+
+#[sinks.test]
+#type = "file"
+#inputs = [ "transform_ecs_logunifier" ]
+#path = "/temp/vector/logs/vector-%Y-%m-%d.log"
+#encoding.codec="text"
