@@ -14,6 +14,15 @@ curl  -s  -N \
 "${NOMAD_ADDR}/v1/metrics" \| jq .
 ----
 
+
+|Logs of container deletion
+a|[source,shell]
+----
+journalctl -u nomad --since "24 hours ago" --no-pager |
+  grep -Ei '575fa15b1350|reference count|cleanup image|remove.*image'
+----
+
+
 |Nomad event stream API
 a|[source,shell]
 ----
