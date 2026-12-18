@@ -154,9 +154,10 @@ plugin "docker" {
     }
     gc{
       container = true
+      image_delay = "30m"
       dangling_containers{
         enabled = true
-      # period = "3m"
+        period = "15m"
       # creation_grace = "5m"
       }
     }

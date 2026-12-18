@@ -219,7 +219,8 @@ job "observability" {
         EOF
       }
       template {
-        change_mode   = "restart"
+        change_mode   = "signal"
+        change_signal = "SIGINT"
         right_delimiter = "++"
         left_delimiter = "++"
         data = file(abspath("./configs/mimir/mimir.tpl"))
@@ -228,7 +229,8 @@ job "observability" {
 
 
  #     template {
- #       change_mode   = "restart"
+ #       change_mode   = "signal"
+ #       change_signal = "SIGINT"
  #       destination = "local/mimir.tpl"
  #       right_delimiter = "++"
  #       left_delimiter = "++"
@@ -365,7 +367,8 @@ job "observability" {
       }
 
       template {
-        change_mode   = "restart"
+        change_mode   = "signal"
+        change_signal = "SIGINT"
         right_delimiter = "++"
         left_delimiter = "++"
         data = file(abspath("./configs/loki/loki.tpl"))
@@ -533,7 +536,8 @@ job "observability" {
       }
 
      template {
-       change_mode   = "restart"
+       change_mode   = "signal"
+       change_signal = "SIGINT"
        right_delimiter = "++"
        left_delimiter = "++"
        data = file(abspath("./configs/tempo/tempo.tpl"))

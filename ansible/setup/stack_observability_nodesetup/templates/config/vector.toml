@@ -107,10 +107,10 @@ url = "nats://{{worker_01_ip}}:4222"
 subject = "ingress.logs.journald"
 connection_name ="{{host_name}}-ingress-journald"
 encoding.codec ="json"
-healthcheck.enabled= true
+healthcheck.enabled= false
 #buffer.type = "disk"
 buffer.when_full="block"
 acknowledgements.enabled=true
-
+jetstream.enabled=true
 
 

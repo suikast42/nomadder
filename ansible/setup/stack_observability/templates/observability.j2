@@ -318,7 +318,8 @@ job "observability" {
         memory_max = 32768
       }
     template {
-      change_mode   = "restart"
+      change_mode   = "signal"
+      change_signal = "SIGINT"
       right_delimiter = "++"
       left_delimiter = "++"
       data = <<EOF
@@ -452,7 +453,8 @@ limits:
     }
 
 #    template {
-#      change_mode   = "restart"
+#      change_mode   = "signal"
+#      change_signal = "SIGINT"
 #      right_delimiter = "++"
 #      left_delimiter = "++"
 #      data = file(abspath("./configs/mimir/mimir.tpl"))
@@ -461,7 +463,8 @@ limits:
 
 
  #     template {
- #       change_mode   = "restart"
+ #       change_mode   = "signal"
+ #       change_signal = "SIGINT"
  #       destination = "local/mimir.tpl"
  #       right_delimiter = "++"
  #       left_delimiter = "++"
@@ -576,7 +579,8 @@ limits:
        memory_max = 32768
     }
       template {
-        change_mode   = "restart"
+        change_mode   = "signal"
+        change_signal = "SIGINT"
         right_delimiter = "++"
         left_delimiter = "++"
         data = <<EOF
@@ -778,7 +782,8 @@ pattern_ingester:
       }
 
 #      template {
-#        change_mode   = "restart"
+#        change_mode   = "signal"
+#        change_signal = "SIGINT"
 #        right_delimiter = "++"
 #        left_delimiter = "++"
 #        data = file(abspath("./configs/loki/loki.tpl"))
@@ -961,7 +966,8 @@ pattern_ingester:
       }
 
      template {
-       change_mode   = "restart"
+       change_mode   = "signal"
+       change_signal = "SIGINT"
        right_delimiter = "++"
        left_delimiter = "++"
        data = <<EOF
